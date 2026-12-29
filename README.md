@@ -22,7 +22,7 @@ You only need to open minecraft, and dumper will handle all the scraping, closin
 
 ### Resulting Content
 The dumper ZIP file consists of many different JSON files. They include:
-- dumper_manifest.json _(For dumper related data)_
+- manifest.json _(For special data)_
 - biomes.json
 - blocks.json
 - effects.json
@@ -69,3 +69,6 @@ These particular flags affect dumper in various ways
  - Added the `-Dnoquit` flag to prevent Dumper from automatically closing minecraft when it has finished scraping
  - Added the `-Dnoauto` flag to prevent Dumper from automatically creating and opening a world
  - Refined Dumper's I/O operations behind the scenes
+### 3.0.0
+ - Fixed a problem where dumper would not populate the manifest file with data
+ - Renamed the generated `dumper_manifest.json` to `manifest.json`
