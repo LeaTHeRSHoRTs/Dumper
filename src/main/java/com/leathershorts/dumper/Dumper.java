@@ -2,6 +2,8 @@ package com.leathershorts.dumper;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.leathershorts.dumper.scrapers.*;
 import com.leathershorts.dumper.utils.DumperIO;
 import net.minecraft.CrashReport;
@@ -34,6 +36,8 @@ import org.slf4j.LoggerFactory;
 import javax.annotation.Nullable;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.spi.FileSystemProvider;
@@ -104,14 +108,17 @@ public class Dumper {
 
         // Main extraction block for server side
         try {
-            try (@Nullable InputStream manifest = Dumper.class.getResourceAsStream("/dumper_manifest.json")) {
+            try (@Nullable InputStream manifest = Dumper.class.getResourceAsStream("/manifest.json")) {
                 if (manifest == null) {
-                    throw new IOException("dumper_manifest.json not found");
+                    throw new IOException("manifest.json not found");
                 }
 
-                FileUtils.copyInputStreamToFile(
-                    manifest,
-                    outDir.resolve("dumper_manifest.json").toFile()
+                JsonObject json = JsonParser.parseReader(new InputStreamReader(manifest)).getAsJsonObject();
+
+                FileUtils.writeStringToFile(
+                        outDir.resolve("manifest.json").toFile(),
+                        json.toString(),
+                        StandardCharsets.UTF_8
                 );
             }
 
